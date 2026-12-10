@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bella Studio | Gestión del salón</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="loginView" class="login-shell" data-testid="login-view">
+    <div class="login-card">
+      <div class="brand-mark">B</div>
+      <p class="eyebrow">BEAUTY MANAGEMENT</p>
+      <h1>Bella Studio</h1>
+      <p class="muted">Organización y belleza en un solo lugar.</p>
+      <form id="loginForm" data-testid="login-form">
+        <label for="loginEmail">Correo electrónico</label>
+        <input id="loginEmail" data-testid="login-email" type="email" autocomplete="username" placeholder="admin@bellastudio.test">
+        <label for="loginPassword">Contraseña</label>
+        <input id="loginPassword" data-testid="login-password" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña">
+        <p id="loginError" class="error" data-testid="login-error" role="alert"></p>
+        <button class="primary full" type="submit" data-testid="login-submit">Iniciar sesión</button>
+      </form>
+      <p class="login-hint">Acceso de demostración: admin@bellastudio.test / BellaStudio123</p>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden" data-testid="app-view">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">B</span><div><strong>Bella Studio</strong><small>BEAUTY MANAGEMENT</small></div></div>
+      <p class="nav-label">ADMINISTRACIÓN</p>
+      <nav>
+        <button class="nav-link active" data-view="dashboard" data-testid="nav-dashboard">⌂ <span>Resumen</span></button>
+        <button class="nav-link" data-view="clients" data-testid="nav-clients">♙ <span>Clientes</span></button>
+        <button class="nav-link" data-view="services" data-testid="nav-services">✂ <span>Servicios</span></button>
+        <button class="nav-link" data-view="appointments" data-testid="nav-appointments">▦ <span>Citas</span></button>
+      </nav>
+      <div class="sidebar-bottom"><strong>Tu espacio de belleza</strong><small>Organización en cada detalle.</small></div>
+      <button id="logoutBtn" class="logout" data-testid="logout-button">Cerrar sesión</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">GESTIÓN DEL SALÓN</p><h1 id="pageTitle">Resumen</h1></div><div class="user-chip">JL</div></header>
+      <section id="dashboardView" class="view" data-testid="dashboard-view">
+        <div class="hero"><p class="eyebrow">BIENVENIDO A BELLA STUDIO</p><h2>La belleza también está<br> en una buena organización.</h2><p>Administra tus clientes, servicios y citas desde un solo lugar.</p></div>
+        <div class="stats">
+          <article class="stat"><span>♙</span><div><small>Clientes registrados</small><strong id="clientCount" data-testid="client-count">0</strong></div></article>
+          <article class="stat"><span>✂</span><div><small>Servicios disponibles</small><strong id="serviceCount" data-testid="service-count">0</strong></div></article>
+          <article class="stat"><span>▦</span><div><small>Citas activas</small><strong id="appointmentCount" data-testid="appointment-count">0</strong></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">AGENDA</p><h2>Próximas citas</h2></div><button class="primary" data-action="new-appointment">+ Agendar cita</button></div>
+        <div id="upcomingAppointments" class="table-wrap"></div>
+      </section>
+
+      <section id="clientsView" class="view hidden" data-testid="clients-view">
+        <div class="section-heading"><div><p class="eyebrow">DIRECTORIO</p><h2>Clientes</h2><p class="muted">Administra la información de tus clientes.</p></div><button class="primary" data-action="new-client" data-testid="client-create">+ Nuevo cliente</button></div>
+        <input class="search" id="clientSearch" data-testid="client-search" placeholder="Buscar por nombre, teléfono o correo...">
+        <div id="clientsTable" class="table-wrap"></div>
+      </section>
+
+      <section id="servicesView" class="view hidden" data-testid="services-view">
+        <div class="section-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>Servicios</h2><p class="muted">Gestiona los tratamientos y servicios del salón.</p></div><button class="primary" data-action="new-service" data-testid="service-create">+ Nuevo servicio</button></div>
+        <input class="search" id="serviceSearch" data-testid="service-search" placeholder="Buscar servicio...">
+        <div id="servicesTable" class="table-wrap"></div>
+      </section>
+
+      <section id="appointmentsView" class="view hidden" data-testid="appointments-view">
+        <div class="section-heading"><div><p class="eyebrow">AGENDA</p><h2>Citas</h2><p class="muted">Programa y administra las citas del salón.</p></div><button class="primary" data-action="new-appointment" data-testid="appointment-create">+ Agendar cita</button></div>
+        <input class="search" id="appointmentSearch" data-testid="appointment-search" placeholder="Buscar por cliente o servicio...">
+        <div id="appointmentsTable" class="table-wrap"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="entityDialog" class="modal">
+    <form id="entityForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">REGISTRO</p><h2 id="modalTitle">Nuevo registro</h2></div><button type="button" class="close" id="closeModal" aria-label="Cerrar">×</button></div>
+      <div id="modalFields"></div>
+      <p id="formError" class="error" data-testid="form-error" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancelar</button><button type="submit" class="primary" data-testid="form-save">Guardar</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

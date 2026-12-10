@@ -1,0 +1,31 @@
+﻿ID,Historia de usuario,Escenario automatizado,Tipo
+TC-01,HU-01 Registrar clientes,Registro válido,Positivo
+TC-02,HU-01 Registrar clientes,Correo duplicado,Negativo
+TC-03,HU-01 Registrar clientes,Nombre mínimo de 3 caracteres,Límite
+TC-04,HU-02 Consultar y buscar clientes,Búsqueda por nombre,Positivo
+TC-05,HU-02 Consultar y buscar clientes,Búsqueda sin coincidencias,Negativo
+TC-06,HU-02 Consultar y buscar clientes,Búsqueda parcial sin distinguir mayúsculas,Límite
+TC-07,HU-03 Actualizar y eliminar clientes,Actualizar datos,Positivo
+TC-08,HU-03 Actualizar y eliminar clientes,Bloqueo de eliminación con cita activa,Negativo
+TC-09,HU-03 Actualizar y eliminar clientes,Eliminar cliente sin citas,Límite
+TC-10,HU-04 Registrar servicios,Registro válido,Positivo
+TC-11,HU-04 Registrar servicios,Duración inferior a 15 minutos,Negativo
+TC-12,HU-04 Registrar servicios,Duración 300 y precio 10000,Límite
+TC-13,HU-05 Consultar servicios,Consultar servicio existente,Positivo
+TC-14,HU-05 Consultar servicios,Búsqueda sin resultados,Negativo
+TC-15,HU-05 Consultar servicios,Búsqueda parcial, Límite
+TC-16,HU-06 Actualizar y eliminar servicios,Actualizar servicio,Positivo
+TC-17,HU-06 Actualizar y eliminar servicios,Bloqueo de eliminación con cita activa,Negativo
+TC-18,HU-06 Actualizar y eliminar servicios,Eliminar servicio sin citas,Límite
+TC-19,HU-07 Agendar citas,Agendar cita válida,Positivo
+TC-20,HU-07 Agendar citas,Horario duplicado,Negativo
+TC-21,HU-07 Agendar citas,Hora 23:59 y fecha futura,Límite
+TC-22,HU-08 Consultar citas,Consultar cita programada,Positivo
+TC-23,HU-08 Consultar citas,Búsqueda sin coincidencias,Negativo
+TC-24,HU-08 Consultar citas,Búsqueda por nombre de servicio,Límite
+TC-25,HU-09 Reprogramar citas,Cambiar fecha y hora,Positivo
+TC-26,HU-09 Reprogramar citas,Reprogramar a horario ocupado,Negativo
+TC-27,HU-09 Reprogramar citas,Reprogramar a las 23:59,Límite
+TC-28,HU-10 Cancelar citas,Confirmar cancelación,Positivo
+TC-29,HU-10 Cancelar citas,Descartar cancelación,Negativo
+TC-30,HU-10 Cancelar citas,La cita cancelada no cuenta como activa,Límite
